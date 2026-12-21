@@ -33,16 +33,16 @@ platforms.each do |platform|
 
         grafana_config_ldap_group_mapping 'admins' do
           host '127.0.0.1'
-          group_dn      'cn=admins,dc=grafana,dc=org'
-          org_role      'Admin'
+          group_dn 'cn=admins,dc=grafana,dc=org'
+          org_role 'Admin'
           grafana_admin true
           org_id        1
         end
 
         grafana_config_ldap_group_mapping 'readers' do
           host '127.0.0.1'
-          group_dn  'cn=readers,dc=grafana,dc=org'
-          org_role  'Viewer'
+          group_dn 'cn=readers,dc=grafana,dc=org'
+          org_role 'Viewer'
         end
       end
 

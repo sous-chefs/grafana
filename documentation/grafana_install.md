@@ -14,6 +14,7 @@ Installs Grafana from the repositories, this will setup the correct apt/yum repo
 | ------------------ | ------------- | --------------------------------------------------------- | ------------------------------------------------------------------ | -------------- |
 | `package`          | String, Array | `['grafana']`                                             | Alter the installed package name (for Enterprise installs etc)     |                |
 | `version`          | String        | `nil`                                                     | Use if you want to install a specific version (Must exist in repo) |                |
+| `manage_repo`      | Boolean       | `true`                                                    | Use existing repositories when false.                              |                |
 | `repo`             | String        | `https://packages.grafana.com/oss`                        | Base Repository                                                    |                |
 | `key`              | String        | `https://packages.grafana.com/gpg.key`                    | GPG Key for Debian                                                 |                |
 | `rpm_key`          | String        | `https://grafanarel.s3.amazonaws.com/RPM-GPG-KEY-grafana` | GPG key for RPM                                                    |                |

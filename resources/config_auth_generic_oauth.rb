@@ -39,6 +39,8 @@ property :client_secret, String
 
 property :scopes, String
 
+property :email_attribute_name, String
+
 property :email_attribute_path, String
 
 property :login_attribute_path, String

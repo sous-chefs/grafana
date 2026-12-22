@@ -23,4 +23,4 @@ Introduced: v10.0.0
 | `:auth_url`              | String      |         | <https://grafana.com/docs/grafana/latest/auth/gitlab/> |                |
 | `:token_url`             | String      |         | <https://grafana.com/docs/grafana/latest/auth/gitlab/> |                |
 | `:api_url`               | String      |         | <https://grafana.com/docs/grafana/latest/auth/gitlab/> |                |
-| `:allowed_organizations` | String      |         | <https://grafana.com/docs/grafana/latest/auth/gitlab/> |                |
+| `:allowed_groups`        | String      |         | <https://grafana.com/docs/grafana/latest/auth/gitlab/> |                |

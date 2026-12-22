@@ -32,6 +32,8 @@ property :package, [String, Array],
 
 property :version, String
 
+property :manage_repo, [true, false], default: true
+
 property :repo, String,
           default: lazy { default_repo_url }
 
@@ -47,8 +49,7 @@ property :deb_components, Array,
 action :install do
   case node['platform_family']
   when 'debian'
-    package 'apt-transport-https' do
-    end
+    package 'apt-transport-https' if new_resource.manage_repo
 
     apt_repository 'grafana' do
       uri           new_resource.repo
@@ -57,14 +58,14 @@ action :install do
       key           new_resource.key
       cache_rebuild true
       trusted       false
-    end
+    end if new_resource.manage_repo
 
     # There is an issue on debian based systems which causes the error:
     # There were unauthenticated packages and -y was used without --allow-unauthenticated
     # this will allow grafana to be installed on 16.04 without compromising security of other systems
     package 'Grafana' do
       package_name new_resource.package
-      options '-o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" --allow-unauthenticated'
+      options '-o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" --allow-unauthenticated' if new_resource.manage_repo
       version new_resource.version if new_resource.version
     end
   when 'rhel', 'amazon', 'fedora'
@@ -73,7 +74,7 @@ action :install do
       baseurl       new_resource.repo
       gpgkey        new_resource.key
       gpgcheck      true
-    end
+    end if new_resource.manage_repo
 
     package 'Grafana' do
       package_name new_resource.package

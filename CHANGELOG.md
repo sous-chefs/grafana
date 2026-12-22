@@ -2,6 +2,14 @@
 
 This file is used to list changes made in each version of grafana.
 
+## [11.1.0](https://github.com/sous-chefs/grafana/compare/grafana-v11.0.1...grafana-v11.1.0) (2026-12-22)
+
+
+### Features
+
+* manage plugin versions and custom Grafana paths ([#503](https://github.com/sous-chefs/grafana/issues/503)) ([ad908ec](https://github.com/sous-chefs/grafana/commit/ad908ec08e679e3f61d250acb10c5a0d4dfab2ed))
+* support existing repositories and correct Grafana auth settings ([#502](https://github.com/sous-chefs/grafana/issues/502)) ([f3cab2d](https://github.com/sous-chefs/grafana/commit/f3cab2df77f90282bf3789cda1ffaa780e6f382f))
+
 ## [11.0.1](https://github.com/sous-chefs/grafana/compare/grafana-v11.0.0...grafana-v11.0.1) (2026-07-09)
 
 

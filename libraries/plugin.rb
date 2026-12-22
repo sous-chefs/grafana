@@ -23,35 +23,26 @@ module Grafana
     module PluginHelper
       private
 
-      def plugin_available?(name)
-        grafana_plugins_list_remote.keys.include?(name)
+      def plugin_update_available?(name, installed)
+        available = grafana_plugins_list_remote[name]
+        return false unless available
+
+        Gem::Version.new(available) > Gem::Version.new(installed)
+      rescue ArgumentError
+        Chef::Log.warn("Cannot compare plugin #{name} versions #{installed} and #{available}")
+        false
       end
 
-      def plugin_installed?(name)
-        grafana_plugins_list_installed.keys.include?(name)
-      end
-
-      def plugin_update_available?(name)
-        grafana_plugins_list_remote.fetch(name) > grafana_plugins_list_installed.fetch(name)
-      rescue KeyError
-        nil
-      end
-
-      def plugin_action(action:, name: nil, plugin_url: nil, allow_failure: false)
-        raise "Invalid action [#{action.class}] #{action}" unless %i(install update upgrade remove list-remote ls).include?(action)
-
-        plugin_cmd = new_resource.grafana_cli_bin.dup
-        plugin_cmd.concat(' --homepath /usr/share/grafana')
-        plugin_cmd.concat(" --pluginUrl #{plugin_url}") if plugin_url
-        plugin_cmd.concat(" plugins #{action}")
-        plugin_cmd.concat(" #{name}") if name
-        Chef::Log.debug("Plugin command: #{plugin_cmd}")
-
-        plugin_cmd = Mixlib::ShellOut.new(plugin_cmd)
-        plugin_cmd.run_command
-        plugin_cmd.error! unless allow_failure
-
-        plugin_cmd.stdout
+      def plugin_action(action:, name: nil, plugin_url: nil, version: nil)
+        args = [new_resource.grafana_cli_bin, '--homepath', new_resource.home_path, '--pluginsDir', new_resource.plugins_dir]
+        args.push('--pluginUrl', plugin_url) if plugin_url
+        args.push('plugins', action.to_s)
+        args << name if name
+        args << version if version
+        command = Mixlib::ShellOut.new(*args)
+        command.run_command
+        command.error!
+        command.stdout
       end
 
       def grafana_plugins_list_remote

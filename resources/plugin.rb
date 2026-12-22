@@ -31,40 +31,56 @@ property :grafana_cli_bin, String,
 
 property :plugin_url, String
 
+property :version, String
+property :home_path, String, default: '/usr/share/grafana'
+property :plugins_dir, String, default: '/var/lib/grafana/plugins'
+property :owner, String, default: 'grafana'
+property :group, String, default: 'grafana'
+
 action_class do
   include Grafana::Cookbook::PluginHelper
+
+  def install_plugin
+    directory new_resource.plugins_dir do
+      recursive true
+      owner new_resource.owner
+      group new_resource.group
+      mode '0755'
+    end
+
+    name = new_resource.plugin_name
+    installed = grafana_plugins_list_installed[name]
+    return if installed && (!new_resource.version || installed == new_resource.version)
+
+    converge_by("Installing plugin #{name}") do
+      plugin_action(action: :install, name: name, plugin_url: new_resource.plugin_url, version: new_resource.version)
+    end
+  end
 end
 
 action :install do
-  directory '/var/lib/grafana/plugins' do
-    recursive true
-    owner 'grafana'
-    group 'grafana'
-    mode '0755'
-
-    action :create
-  end unless ::Dir.exist?('/var/lib/grafana/plugins')
-
-  raise "#{new_resource.plugin_name} is not available" unless plugin_available?(new_resource.plugin_name) || new_resource.plugin_url
-
-  converge_by("Installing plugin #{new_resource.plugin_name}") do
-    plugin_action(action: :install, name: new_resource.plugin_name, plugin_url: new_resource.plugin_url)
-  end unless plugin_installed?(new_resource.plugin_name)
+  install_plugin
 end
 
 action :update do
-  if plugin_installed?(new_resource.plugin_name)
-    converge_by("Updating plugin #{new_resource.plugin_name}") do
-      plugin_action(action: :update, name: new_resource.plugin_name, plugin_url: new_resource.plugin_url)
-    end if plugin_update_available?(new_resource.plugin_name)
+  name = new_resource.plugin_name
+  if new_resource.version || new_resource.plugin_url
+    install_plugin
   else
-    Chef::Log.warn "Impossible to upgrade plugin #{new_resource.plugin_name} because it is not installed. We will install it."
-    run_action(:install)
+    installed = grafana_plugins_list_installed[name]
+    if installed.nil?
+      install_plugin
+    elsif plugin_update_available?(name, installed)
+      converge_by("Updating plugin #{name}") do
+        plugin_action(action: :update, name: name)
+      end
+    end
   end
 end
 
 action :remove do
+  name = new_resource.plugin_name
   converge_by("Removing plugin #{name}") do
-    plugin_action(action: :remove, name: new_resource.plugin_name)
-  end if plugin_installed?(new_resource.plugin_name)
+    plugin_action(action: :remove, name: name)
+  end if grafana_plugins_list_installed.key?(name)
 end

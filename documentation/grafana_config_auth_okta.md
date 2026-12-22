@@ -6,6 +6,8 @@ Configures the auth.okta section of the configuration <https://grafana.com/docs/
 
 Introduced: v10.0.0
 
+The legacy names `grafana_config_auth_otka` and `allowed_group` also write the `auth.okta` section and `allowed_groups` key.
+
 ## Actions
 
 - `:create`

@@ -19,6 +19,7 @@
 #
 
 unified_mode true
+provides :grafana_config_auth_okta
 provides :grafana_config_auth_otka
 
 use 'partial/_config_file'
@@ -48,8 +49,14 @@ property :api_url, String
 property :allowed_domains, [String, Array],
           coerce: proc { |p| Array(p).join(', ') }
 
-property :allowed_group, [String, Array],
+property :allowed_groups, [String, Array],
           coerce: proc { |p| Array(p).join(', ') }
+
+alias_method :allowed_group, :allowed_groups
+
+def resource_config_path_override
+  %w(auth.okta)
+end
 
 property :hosted_domain, String
 

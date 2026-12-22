@@ -20,6 +20,7 @@ Introduced: v10.0.0
 | `:client_id`                        | String      |         | <https://grafana.com/docs/grafana/latest/auth/generic-oauth/> |                |
 | `:client_secret`                    | String      |         | <https://grafana.com/docs/grafana/latest/auth/generic-oauth/> |                |
 | `:scopes`                           | String      |         | <https://grafana.com/docs/grafana/latest/auth/generic-oauth/> |                |
+| `:email_attribute_path`             | String      |         | <https://grafana.com/docs/grafana/latest/auth/generic-oauth/> |                |
 | `:email_attribute_name`             | String      |         | <https://grafana.com/docs/grafana/latest/auth/generic-oauth/> |                |
 | `:auth_url`                         | String      |         | <https://grafana.com/docs/grafana/latest/auth/generic-oauth/> |                |
 | `:token_url`                        | String      |         | <https://grafana.com/docs/grafana/latest/auth/generic-oauth/> |                |

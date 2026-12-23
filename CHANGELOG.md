@@ -2,7 +2,7 @@
 
 This file is used to list changes made in each version of grafana.
 
-## [11.1.0](https://github.com/sous-chefs/grafana/compare/grafana-v11.0.1...grafana-v11.1.0) (2026-12-22)
+## [11.1.0](https://github.com/sous-chefs/grafana/compare/grafana-v11.0.1...v11.1.0) (2026-12-22)
 
 
 ### Features

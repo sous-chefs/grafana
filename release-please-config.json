@@ -3,7 +3,9 @@
     ".": {
       "component": "grafana",
       "changelog-path": "CHANGELOG.md",
-      "release-type": "simple",
+      "release-type": "ruby",
+      "include-component-in-tag": false,
+      "version-file": "metadata.rb",
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": true
     }

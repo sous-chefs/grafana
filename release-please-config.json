@@ -1,7 +1,7 @@
 {
   "packages": {
     ".": {
-      "component": "grafana",
+      "package-name": "grafana",
       "changelog-path": "CHANGELOG.md",
       "release-type": "ruby",
       "include-component-in-tag": false,
